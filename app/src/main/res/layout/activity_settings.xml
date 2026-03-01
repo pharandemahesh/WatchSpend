@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/labelFilterRegex"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="SMS Filter Regex"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/descFilterRegex"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Regex to match messages. E.g. (?i)debited|spent|paid"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/labelFilterRegex" />
+
+    <EditText
+        android:id="@+id/editFilterRegex"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Type filter regex here"
+        android:inputType="text"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/descFilterRegex" />
+
+    <TextView
+        android:id="@+id/labelAmountRegex"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Amount Extraction Regex formula"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/editFilterRegex" />
+
+    <TextView
+        android:id="@+id/descAmountRegex"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Regex formula used to extract amount. E.g. (?i)(?:Rs\\.?|INR|Amount|Amt)\\s*(\\d+,?\\d*\\.?\\d*)"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/labelAmountRegex" />
+
+    <EditText
+        android:id="@+id/editAmountRegex"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Type amount regex here"
+        android:inputType="text"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/descAmountRegex" />
+
+    <Button
+        android:id="@+id/btnTestSettings"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:text="Test"
+        app:layout_constraintEnd_toStartOf="@+id/btnSaveSettings"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/editAmountRegex" />
+
+    <Button
+        android:id="@+id/btnSaveSettings"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        android:text="Apply"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/btnTestSettings"
+        app:layout_constraintTop_toBottomOf="@id/editAmountRegex" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewTest"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnTestSettings" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
